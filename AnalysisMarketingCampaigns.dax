@@ -1,0 +1,126 @@
+﻿DEFINE 
+---- MODEL MEASURES BEGIN ----
+MEASURE 'DAX _Medidas'[Adquisicion Clientes] = 
+CALCULATE(
+    DISTINCTCOUNT( f_CampMarketing[IDCliente]),
+    FILTER(
+        f_CampMarketing,
+        f_CampMarketing[FechaRegistroCliente] >= MIN( d_Calendario[Date] ) && 
+        MAX( d_Calendario[Date] )
+    )
+)
+MEASURE 'DAX _Medidas'[Ingreso Medio Cliente] = 
+AVERAGE( f_CampMarketing[Ingresos] )
+MEASURE 'DAX _Medidas'[Max Productos Día] = 
+CALCULATE(
+    [Total Productos],
+    TOPN( 1, VALUES( d_Calendario[Date] ), [Total Productos] )
+)
+MEASURE 'DAX _Medidas'[ProductosPorCliente] = 
+ROUND(
+    DIVIDE( [Total Productos], [Total Clientes], 0),
+    0 )
+MEASURE 'DAX _Medidas'[Promedio Hijos Adolescentes] = 
+AVERAGE( f_CampMarketing[HijosAdolescentes] )
+MEASURE 'DAX _Medidas'[Promedio Hijos Casa] = 
+AVERAGE( f_CampMarketing[NroHijosCasa] )
+MEASURE 'DAX _Medidas'[Promedio Hijos Pequeños] = 
+AVERAGE( f_CampMarketing[HijosPequeños] )
+MEASURE 'DAX _Medidas'[Promedio Ingresos] = 
+AVERAGE( f_CampMarketing[Ingresos] )
+MEASURE 'DAX _Medidas'[Promedio Productos por Cliente] = 
+ROUND(
+    DIVIDE( [Total Productos], [Total Clientes], 0 ),
+    0
+)
+MEASURE 'DAX _Medidas'[PromedioDescuento] = 
+AVERAGE( f_CampMarketing[DescuentoCompra] )
+MEASURE 'DAX _Medidas'[PromedioDiasUltimaCompra] = 
+AVERAGE( f_CampMarketing[UltimaCompra] )
+MEASURE 'DAX _Medidas'[Total Carne] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Carne] )
+    )
+MEASURE 'DAX _Medidas'[Total Clientes] = 
+COUNTROWS ( VALUES ( 'f_CampMarketing'[IDCliente] ) )
+MEASURE 'DAX _Medidas'[Total Dulces] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Dulces] )
+    )
+MEASURE 'DAX _Medidas'[Total Fruta] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Fruta] )
+    )
+MEASURE 'DAX _Medidas'[Total Joyería] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Joyeria] )
+    )
+MEASURE 'DAX _Medidas'[Total Pescado] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Pescado] )
+    )
+MEASURE 'DAX _Medidas'[Total Productos] = 
+VAR _Carne = SUM( f_CampMarketing[Carne] )
+VAR _Dulces = SUM( f_CampMarketing[Dulces] )
+VAR _Fruta = SUM( f_CampMarketing[Fruta] )
+VAR _Joyeria = SUM( f_CampMarketing[Joyeria] )
+VAR _Pescado = SUM( f_CampMarketing[Pescado] )
+VAR _Vino = SUM( f_CampMarketing[Vino] )
+
+RETURN
+( _Carne + _Dulces + _Fruta + _Joyeria + _Pescado + _Vino )
+MEASURE 'DAX _Medidas'[Total Reclamaciones] = 
+CALCULATE(
+    SUM( f_CampMarketing[Reclamaciones] ),
+    f_CampMarketing[Reclamaciones] = 1
+)
+MEASURE 'DAX _Medidas'[Total Vino] = 
+COUNTROWS( 
+    VALUES( f_CampMarketing[Vino] )
+    )
+MEASURE 'DAX _Medidas'[TotalAceptacionCampañas] = 
+VAR _Camp1 = SUM( f_CampMarketing[Campaña1] )
+VAR _Camp2 = SUM( f_CampMarketing[Campaña2] )
+VAR _Camp3 = SUM( f_CampMarketing[Campaña3] )
+VAR _Camp4 = SUM( f_CampMarketing[Campaña4] )
+VAR _Camp5 = SUM( f_CampMarketing[Campaña5] )
+
+RETURN
+( _Camp1 + _Camp2 + _Camp3 + _Camp4 + _Camp5 )
+MEASURE 'DAX _Medidas'[TotalCampaña_1] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Campaña1] ),
+    f_CampMarketing[Campaña1] = 1
+)
+MEASURE 'DAX _Medidas'[TotalCampaña_2] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Campaña2] ),
+    f_CampMarketing[Campaña2] = 1
+)
+MEASURE 'DAX _Medidas'[TotalCampaña_3] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Campaña3] ),
+    f_CampMarketing[Campaña3] = 1
+)
+MEASURE 'DAX _Medidas'[TotalCampaña_4] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Campaña4] ),
+    f_CampMarketing[Campaña4] = 1
+)
+MEASURE 'DAX _Medidas'[TotalCampaña_5] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Campaña5] ),
+    f_CampMarketing[Campaña5] = 1
+)
+MEASURE 'DAX _Medidas'[TotalRespuesta] = 
+CALCULATE( 
+    SUM( f_CampMarketing[Respuesta] ),
+    f_CampMarketing[Respuesta] = 1 
+)
+MEASURE 'DAX _Medidas'[UnknownCount] = 
+CALCULATE(
+    COUNT(f_CampMarketing[IDCliente]),
+    f_CampMarketing[EstadoCivil] = "Unknown"
+)
+---- MODEL MEASURES END ----
+
